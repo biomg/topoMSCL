@@ -10,7 +10,7 @@ stats       paired bootstrap CI, Wilcoxon/Holm, fixed-feature LOOCV
 protocol    27-gold main table builder (no override / macrophage override)
 p1          reference implementations of the P1-7/9/10 specs
 provenance  SHA-256 manifests and run metadata
-cli         command line interface (`python -m topomscL ...`)
+cli         command line interface (`python -m topoMSCL ...`)
 """
 
 __version__ = "0.1.0"

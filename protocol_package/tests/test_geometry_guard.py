@@ -1,6 +1,6 @@
 import numpy as np
 
-from topomscL.geometry_guard import (
+from topoMSCL.geometry_guard import (
     blend_embedding,
     density_equalized_pca,
     density_equalized_residual_fusion,

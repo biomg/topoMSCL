@@ -3,7 +3,7 @@ import numpy as np
 import pytest
 from scipy import sparse
 
-from topomscL.features import pc2_sil_from_expression
+from topoMSCL.features import pc2_sil_from_expression
 
 
 def _blobs(n_per=40, d=10, seed=0):

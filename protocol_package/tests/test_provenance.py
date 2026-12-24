@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import pandas as pd
 
-from topomscL.provenance import (
+from topoMSCL.provenance import (
     build_manifest, environment_info, sha256_file, verify_manifest, write_run_record,
 )
 

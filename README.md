@@ -6,7 +6,7 @@ This repository contains the training code, the frozen routing/readout protocol 
 
 ## Note on naming
 
-Two spellings appear in the repository. `topoMSCL` is the method name and the directory of the GPU training package (capitalised, as in the manuscript). `topomscL` is the historical import name of the frozen protocol package under `protocol_package/`; it was frozen before the method name was standardised and is kept verbatim so that the published command lines (`python -m topomscL verify`) and test paths stay reproducible. The two directories are **not** interchangeable: `topoMSCL/` holds the PyTorch model, losses and training loop, while `protocol_package/topomscL/` holds the label-free routing rule, readout helpers and statistical checks.
+The method, the GPU training package (`topoMSCL/`) and the frozen routing/readout protocol package (`protocol_package/topoMSCL/`) all use the single name `topoMSCL`, matching the manuscript. The two packages are **not** interchangeable: `topoMSCL/` holds the PyTorch model, losses and training loop, whereas `protocol_package/topoMSCL/` holds the label-free routing rule, readout helpers and statistical checks and is run from `protocol_package/` (`python -m topoMSCL verify`).
 
 ## Table of contents
 
@@ -34,7 +34,7 @@ topoMSCL separates representation learning, configuration selection and clusteri
 - **S3. Label-free routing.** One scalar computed without any cell-level label - `pc2_sil`, the silhouette coefficient of KMeans clusters in PCA2 of the PCA32 representation - together with the cell number `N` selects one of four frozen configurations (`g27s10`, `pa1e4all`, `nh0all`, `pa4r8s10`). The annotated cluster count `k` is required; milestone identities and direction values are not used.
 - **S4. Multi-seed readout.** Ten independently seeded embeddings are read out by per-seed KMeans, by a co-association matrix followed by spectral clustering (`cons_spec`, `cons_disc`), or by generalised Procrustes alignment of the seed embeddings before KMeans.
 
-Optional extensions implemented as reference code in `protocol_package/topomscL/p1.py` are geometry-anchor decoupling (P1-7), sparse consensus with automatic `k` (P1-9, the 0.43 GB vs 31.3 GB memory result at 30,000 cells) and direction-perturbation robustness (P1-10). They are not required for the frozen numbers.
+Optional extensions implemented as reference code in `protocol_package/topoMSCL/p1.py` are geometry-anchor decoupling (P1-7), sparse consensus with automatic `k` (P1-9, the 0.43 GB vs 31.3 GB memory result at 30,000 cells) and direction-perturbation robustness (P1-10). They are not required for the frozen numbers.
 
 ## Repository layout
 
@@ -43,8 +43,8 @@ topoMSCL/
 ├── run_exp.py                  # GPU training / evaluation entry point
 ├── eval_metrics.py             # align_and_score, knn_indices, neighborhood_f1, ...
 ├── topoMSCL/                   # PyTorch training package (model, losses, augment, train)
-├── protocol_package/           # frozen label-free routing + readout package (import name topomscL)
-│   ├── topomscL/               # config, routing, features, readout, stats, protocol, p1, cli
+├── protocol_package/           # frozen label-free routing + readout package (import name topoMSCL)
+│   ├── topoMSCL/               # config, routing, features, readout, stats, protocol, p1, cli
 │   ├── data/frozen/            # frozen feature/readout tables, reference main tables, MANIFEST.csv
 │   ├── tests/                  # pytest suite (43 tests)
 │   ├── pyproject.toml
@@ -86,9 +86,9 @@ Verify the frozen protocol without any GPU, data download or network access:
 
 ```bash
 cd protocol_package
-python -m topomscL verify        # -> VERIFY_RESULT: ALL_PASS
+python -m topoMSCL verify        # -> VERIFY_RESULT: ALL_PASS
 python -m pytest -q              # -> 43 passed
-python -m topomscL route --pc2-sil 0.52 --n 500
+python -m topoMSCL route --pc2-sil 0.52 --n 500
 ```
 
 Regenerate all figures from the shipped CSV inputs:
@@ -117,10 +117,10 @@ GPU training expects `.h5ad` files under the directory given by `TOPOSC_DATA_DIR
 
 | Result | How to reproduce |
 |---|---|
-| 27-gold routed protocol (cons_disc 0.5279 / cons_spec 0.5306; with macrophage override 0.5341 / 0.5366) | `cd protocol_package && python -m topomscL verify` regenerates `data/frozen/route_main_table.csv` and `route_main_table_macoverride.csv` byte-for-byte |
-| Leave-one-dataset-out cross-validation (cons_disc 0.5150, cons_spec 0.5182, km 0.4687; wins 23/27, 23/27, 22/27) | `python -m topomscL loocv --metric cons_km_disc` (`--metric cons_km_spec`, `--metric ari_km`) |
+| 27-gold routed protocol (cons_disc 0.5279 / cons_spec 0.5306; with macrophage override 0.5341 / 0.5366) | `cd protocol_package && python -m topoMSCL verify` regenerates `data/frozen/route_main_table.csv` and `route_main_table_macoverride.csv` byte-for-byte |
+| Leave-one-dataset-out cross-validation (cons_disc 0.5150, cons_spec 0.5182, km 0.4687; wins 23/27, 23/27, 22/27) | `python -m topoMSCL loocv --metric cons_km_disc` (`--metric cons_km_spec`, `--metric ari_km`) |
 | Main and supplementary figures | `python make_figures.py` (inputs in `data/figure_inputs/`) |
-| Routing rule on a new dataset | `python -m topomscL route --pc2-sil <value> --n <cells>`; the score itself is computed by `topomscL.features.pc2_sil_from_h5ad` |
+| Routing rule on a new dataset | `python -m topoMSCL route --pc2-sil <value> --n <cells>`; the score itself is computed by `topoMSCL.features.pc2_sil_from_h5ad` |
 | GPU training of one configuration | see [Command-line reference](#command-line-reference) |
 
 Training example for the default configuration on 10 seeds:
@@ -129,7 +129,7 @@ Training example for the default configuration on 10 seeds:
 python -u run_exp.py --tag main --gene_order sorted --arch conv --seeds 0-9 --device cuda:0
 ```
 
-The frozen configurations differ only in the extra training flags (`--contrast`, `--topo`, `--branch`, `--conv_loss`, `--cycle`, `--phase_topo`, `--lam_*`, `--weighting`, `--role_head`, ...); the exact strings for each configuration are in `protocol_package/topomscL/config.py` (`CONFIGS`).
+The frozen configurations differ only in the extra training flags (`--contrast`, `--topo`, `--branch`, `--conv_loss`, `--cycle`, `--phase_topo`, `--lam_*`, `--weighting`, `--role_head`, ...); the exact strings for each configuration are in `protocol_package/topoMSCL/config.py` (`CONFIGS`).
 
 ## Note on numerical reproducibility
 
@@ -140,7 +140,7 @@ The frozen configurations differ only in the extra training flags (`--contrast`,
 
 ## Command-line reference
 
-### `python -m topomscL <command>` (inside `protocol_package/`)
+### `python -m topoMSCL <command>` (inside `protocol_package/`)
 
 | command | key options | purpose |
 |---|---|---|
@@ -199,7 +199,7 @@ No arguments. Reads `data/figure_inputs/*.csv` and writes `figures/topomscl_*.{p
 | `pc2_sil` | silhouette of KMeans in PCA2 of the PCA32 representation; label-free |
 | `N` | number of cells in the dataset |
 
-Two caveats. First, `pc2_sil` uses the annotated cluster count `k`, so routing is label-free at the cell level but not `k`-free; a wrong `k` changes both routing and readout. Second, the Procrustes-aligned readout (`topomscL.readout.readout_gpa_kmeans`) is an optional analysis and does not replace the frozen consensus numbers.
+Two caveats. First, `pc2_sil` uses the annotated cluster count `k`, so routing is label-free at the cell level but not `k`-free; a wrong `k` changes both routing and readout. Second, the Procrustes-aligned readout (`topoMSCL.readout.readout_gpa_kmeans`) is an optional analysis and does not replace the frozen consensus numbers.
 
 ## Citation
 

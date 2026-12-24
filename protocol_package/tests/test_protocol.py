@@ -2,8 +2,8 @@
 import numpy as np
 import pandas as pd
 
-from topomscL.config import FROZEN_DIR
-from topomscL.protocol import (
+from topoMSCL.config import FROZEN_DIR
+from topoMSCL.protocol import (
     build_main_table, canon_numbers_check, load_frozen_inputs, summary_rows,
 )
 

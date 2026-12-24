@@ -1,4 +1,4 @@
-"""Command line interface: `python -m topomscL <command>`."""
+"""Command line interface: `python -m topoMSCL <command>`."""
 from __future__ import annotations
 
 import argparse
@@ -191,8 +191,8 @@ def cmd_info(args) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    ap = argparse.ArgumentParser(prog="topomscL", description="topoMSCL reproducible protocol package")
-    ap.add_argument("--version", action="version", version=f"topomscL {__version__}")
+    ap = argparse.ArgumentParser(prog="topoMSCL", description="topoMSCL reproducible protocol package")
+    ap.add_argument("--version", action="version", version=f"topoMSCL {__version__}")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     p = sub.add_parser("route", help="route one dataset from (pc2_sil, N)")

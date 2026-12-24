@@ -2,9 +2,9 @@
 import numpy as np
 import pytest
 
-from topomscL.config import CONFIGS, N_LARGE, N_SMALL, SEEDS, TAU
-from topomscL.protocol import load_frozen_inputs
-from topomscL.routing import (
+from topoMSCL.config import CONFIGS, N_LARGE, N_SMALL, SEEDS, TAU
+from topoMSCL.protocol import load_frozen_inputs
+from topoMSCL.routing import (
     route_config, route_dataset, route_frame, train_args_for, train_command,
 )
 

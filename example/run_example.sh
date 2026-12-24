@@ -5,7 +5,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(dirname "$HERE")"
 
 echo "[1/2] protocol self-check"
-( cd "$ROOT/protocol_package" && python -m topomscL verify && python -m pytest -q )
+( cd "$ROOT/protocol_package" && python -m topoMSCL verify && python -m pytest -q )
 
 echo "[2/2] regenerate figures"
 ( cd "$ROOT" && python make_figures.py )

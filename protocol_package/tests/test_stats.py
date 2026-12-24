@@ -2,9 +2,9 @@
 import numpy as np
 import pandas as pd
 
-from topomscL.config import FROZEN_DIR
-from topomscL.protocol import load_frozen_inputs
-from topomscL.stats import (
+from topoMSCL.config import FROZEN_DIR
+from topoMSCL.protocol import load_frozen_inputs
+from topoMSCL.stats import (
     holm_adjust, load_readouts, loocv_summary, paired_bootstrap_ci, run_loocv,
 )
 

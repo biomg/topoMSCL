@@ -34,7 +34,7 @@ def environment_info() -> dict:
     import sklearn
 
     info = {
-        "topomscL_version": __version__,
+        "topoMSCL_version": __version__,
         "python": sys.version.split()[0],
         "platform": platform.platform(),
         "numpy": np.__version__,

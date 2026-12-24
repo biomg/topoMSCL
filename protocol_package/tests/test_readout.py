@@ -3,7 +3,7 @@ import numpy as np
 import pytest
 from sklearn.metrics import adjusted_rand_score
 
-from topomscL.readout import (
+from topoMSCL.readout import (
     coassociation_matrix, consensus_labels, kmeans_labels, readout_embedding_seeds,
     readout_from_labelings, reduce_pca2,
 )
@@ -69,7 +69,7 @@ def test_reduce_pca2_shape():
 
 
 def test_gpa_readout_recovers_rotated_seeds():
-    from topomscL.readout import gpa_mean_embedding, procrustes_align, readout_gpa_kmeans
+    from topoMSCL.readout import gpa_mean_embedding, procrustes_align, readout_gpa_kmeans
 
     rng = np.random.default_rng(7)
     n_per, d = 25, 6

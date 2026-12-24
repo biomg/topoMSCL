@@ -4,14 +4,14 @@ import pytest
 from scipy import sparse
 from sklearn.metrics import adjusted_rand_score
 
-from topomscL.p1 import (
+from topoMSCL.p1 import (
     auto_k_silhouette, cluster_sparse_consensus, direction_rank_correlation,
     direction_robustness_grid, geometry_anchor_loss_numpy, input_knn_indices,
     lam_schedule, perturb_direction, soft_knn_affinity,
     sparse_consensus_labels, sparse_knn_coassociation,
     sparse_knn_coassociation_from_neighbors,
 )
-from topomscL.readout import kmeans_labels
+from topoMSCL.readout import kmeans_labels
 
 
 def test_soft_knn_affinity():
@@ -42,7 +42,7 @@ def test_geometry_anchor_loss_prefers_aligned_embedding():
 
 def test_geometry_anchor_torch_optional():
     torch = pytest.importorskip("torch")
-    from topomscL.p1 import geometry_anchor_loss_torch
+    from topoMSCL.p1 import geometry_anchor_loss_torch
     rng = np.random.default_rng(2)
     X = rng.normal(size=(30, 4)).astype(np.float32)
     z = torch.tensor(X, requires_grad=True)

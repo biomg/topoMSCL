@@ -6,7 +6,7 @@ Two self-contained checks that need no GPU and no dataset download.
 
 ```bash
 cd ../protocol_package
-python -m topomscL verify
+python -m topoMSCL verify
 python -m pytest -q
 ```
 
@@ -28,7 +28,7 @@ PNG/PDF pairs under `figures/`.
 
 ```bash
 cd ../protocol_package
-python -m topomscL route --pc2-sil 0.52 --n 500 --command-preview
+python -m topoMSCL route --pc2-sil 0.52 --n 500 --command-preview
 ```
 
 prints the selected configuration (`g27s10`) and the corresponding
