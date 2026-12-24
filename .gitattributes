@@ -1,0 +1,6 @@
+# Canonical line endings: LF for all text files
+* text=auto eol=lf
+*.h5ad binary
+*.npz binary
+*.png binary
+*.pdf binary

@@ -64,7 +64,7 @@ topoMSCL/
 
 - Python 3.10 (tested 3.10.16)
 - GPU training (`run_exp.py`): `torch` (CUDA), `scanpy`, `numpy`, `pandas`, `scipy`, `scikit-learn`; an NVIDIA V100 was used in the paper.
-- Protocol package (`protocol_package/`): `numpy`, `pandas`, `scipy`, `scikit-learn`; `scanpy` only for reading `.h5ad` input; `pytest` for the test suite.
+- Protocol package (`protocol_package/`): `numpy`, `pandas`, `scipy`, `scikit-learn`, `tabulate` (for the `main-table` Markdown output); `scanpy` only for reading `.h5ad` input; `pytest` for the test suite.
 - Figure scripts: `matplotlib`, `pandas`, `numpy`, `openpyxl` (to read `.xlsx` inputs).
 
 ## Installation

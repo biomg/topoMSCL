@@ -76,7 +76,7 @@ def build_manifest(
 
 def write_manifest_csv(files: Iterable, out_path, *, root: Optional[Path] = None) -> pd.DataFrame:
     df = build_manifest(files, root=root)
-    df.to_csv(out_path, index=False)
+    df.to_csv(out_path, index=False, lineterminator="\n")
     return df
 
 

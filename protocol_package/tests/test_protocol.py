@@ -15,10 +15,10 @@ def _inputs():
 def test_main_table_byte_identical():
     features, readout, pca = _inputs()
     out = build_main_table(features, readout, pca)
-    assert out.to_csv().encode("utf-8") == (FROZEN_DIR / "route_main_table.csv").read_bytes()
+    assert out.to_csv(lineterminator="\n").encode("utf-8") == (FROZEN_DIR / "route_main_table.csv").read_bytes()
     ov = pd.read_csv(FROZEN_DIR / "macrophage_override.csv")
     out_ov = build_main_table(features, readout, pca, small_n_override=ov)
-    assert out_ov.to_csv().encode("utf-8") == (
+    assert out_ov.to_csv(lineterminator="\n").encode("utf-8") == (
         FROZEN_DIR / "route_main_table_macoverride.csv"
     ).read_bytes()
 
