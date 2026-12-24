@@ -51,6 +51,8 @@ topoMSCL/
 │   └── README.md               # detailed description of the frozen protocol
 ├── make_figures.py             # regenerates every main and supplementary figure from data/figure_inputs
 ├── data/figure_inputs/         # 9 CSV tables read by make_figures.py
+├── data/derived/               # source-processed .h5ad matrices (CD8, SHARE-seq, perturbation)
+├── scripts/topobench/          # TopoBench simulation generators and config
 ├── figures/                    # 16 figures x (PNG + PDF) produced by make_figures.py
 ├── example/                    # minimal runnable example (protocol + figure regeneration)
 ├── requirements.txt
@@ -112,6 +114,12 @@ GPU training expects `.h5ad` files under the directory given by `TOPOSC_DATA_DIR
 - the direction field from `adata.obsm[direction_key]` (default `phase`), used only as weak supervision during training.
 
 `run_exp.py` accepts `--data_file` (or `TOPOSC_DATA_FILE`) to evaluate one arbitrary `.h5ad`, and `TOPOSC_DATA_DIR` to relocate the dataset directory.
+
+## Source-processed matrices and TopoBench generators
+
+`data/derived/` ships the source-processed `.h5ad` matrices used for the external validation, the 12-dataset stress test and the perturbation analyses: `cd8_chronic.h5ad` (13,410 x 7,170, compact re-export of the original analysis object, `X` unchanged), `hair_shareseq_32231.h5ad` (32,231 x 2,000 HVG, SHARE-seq), `hair_epi_15602.h5ad` (15,602 x 2,000 HVG, SHARE-seq epidermis), and the perturbation/cell-cycle matrices `hct116_dmso.h5ad`, `hct116_nutlin.h5ad`, `gse121265_iPSC_FUCCI.h5ad` and `gse146773_U2OS_FUCCI.h5ad`. Each file stores log-normalised expression in `adata.X`, evaluation labels in `adata.obs["milestone"]` and the direction field in `adata.obs["direction"]`; see `data/derived/README.md` for per-file dimensions and provenance.
+
+`scripts/topobench/` contains the TopoBench simulation generators (`make_sim.py`, `make_all_sim.py`, `direction.py`, `config_phase0.json` and the optional dyngen scripts) used to produce the `N=900` initial-validation datasets and the 24 `N=2,500` high-score variants; see `scripts/topobench/README.md` for usage and the output naming scheme.
 
 ## Reproducing the paper's results
 
