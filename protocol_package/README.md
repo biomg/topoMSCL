@@ -50,6 +50,7 @@ else:                     cfg = "pa1e4all"  # low-side default
 | config counts (no override / override) | 19+8 / 19+7+1 |
 | PCA32 baseline km (same readout cons_disc / cons_spec: 0.3296 / 0.3301) | 0.3259 |
 | LOOCV cons_disc / cons_spec (fixed `pc2_sil`, wins 23/27) | 0.5150 / 0.5182 |
+| LOOCV km (`python -m topomscL loocv --metric ari_km`; wins 22/27) | 0.4687 |
 | external rule decisions consistent | 5/5 |
 
 `verify` checks byte-identical regeneration of `route_main_table.csv` and

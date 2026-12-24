@@ -118,7 +118,7 @@ GPU training expects `.h5ad` files under the directory given by `TOPOSC_DATA_DIR
 | Result | How to reproduce |
 |---|---|
 | 27-gold routed protocol (cons_disc 0.5279 / cons_spec 0.5306; with macrophage override 0.5341 / 0.5366) | `cd protocol_package && python -m topomscL verify` regenerates `data/frozen/route_main_table.csv` and `route_main_table_macoverride.csv` byte-for-byte |
-| Leave-one-dataset-out cross-validation (cons_disc 0.5150, wins 23/27) | `python -m topomscL loocv --metric cons_km_disc` |
+| Leave-one-dataset-out cross-validation (cons_disc 0.5150, cons_spec 0.5182, km 0.4687; wins 23/27, 23/27, 22/27) | `python -m topomscL loocv --metric cons_km_disc` (`--metric cons_km_spec`, `--metric ari_km`) |
 | Main and supplementary figures | `python make_figures.py` (inputs in `data/figure_inputs/`) |
 | Routing rule on a new dataset | `python -m topomscL route --pc2-sil <value> --n <cells>`; the score itself is computed by `topomscL.features.pc2_sil_from_h5ad` |
 | GPU training of one configuration | see [Command-line reference](#command-line-reference) |
