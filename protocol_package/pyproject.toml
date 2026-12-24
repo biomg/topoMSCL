@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "topomscL"
+version = "0.1.0"
+description = "Reproducible topoMSCL routing/readout protocol and P1 reference utilities"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scipy>=1.10",
+    "scikit-learn>=1.3",
+]
+
+[project.optional-dependencies]
+io = ["scanpy>=1.9"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+topomscL = "topomscL.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["topomscL*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
