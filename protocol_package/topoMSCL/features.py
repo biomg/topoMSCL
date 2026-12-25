@@ -1,6 +1,6 @@
-"""Label-free routing feature `pc2_sil`.
+"""Cluster-count-guided routing feature `pc2_sil`.
 
-Definition (no labels, no direction field):
+Definition (no cell-level labels, no direction field; uses annotated k):
     X centered -> PCA(32) -> PCA(2) -> KMeans(k, n_init=20, random_state=0)
     -> silhouette coefficient of the 2-D partition.
 """
