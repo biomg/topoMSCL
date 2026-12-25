@@ -1,4 +1,7 @@
-"""Label-free routing rule for topoMSCL configurations.
+"""Cluster-count-guided routing rule for topoMSCL configurations.
+
+The rule uses the annotated cluster count k to compute pc2_sil; it uses no
+cell-level labels or direction values.
 
 Rule (frozen, tau = 0.51):
     N < 80                      -> pa4r8s10  (small-N override)
