@@ -82,7 +82,7 @@ def poly(pts, color=GREY, lw=1.0):
 # ---- boxes -------------------------------------------------------------
 ax.text(0.15, 9.62, 'a', fontsize=11, fontweight='bold', color=DARK)
 ax.text(0.52, 9.62, 'Direction-field-guided weakly supervised training', fontsize=10.0, fontweight='bold', color=BLUE)
-a1 = box(0.25, 7.85, 2.30, 1.05, 'centred expression\nPCA32 input', '#eef3fb', fs=8.6)
+a1 = box(0.25, 7.85, 2.30, 1.05, 'centered expression\nPCA32 input', '#eef3fb', fs=8.6)
 a2 = box(3.00, 7.85, 2.30, 1.05, 'MLP encoder\n32→256→64→32', '#d9e2f3', fs=8.6)
 a3 = box(5.75, 7.85, 2.30, 1.05, '34-D embedding\nz + [cosθ, sinθ]', '#c9daf4', fs=8.6)
 a4 = box(8.45, 7.85, 1.45, 1.05, 'readout\nclustering', '#eef3fb', fs=8.6)
@@ -95,7 +95,7 @@ ax.text(0.52, 3.56, 'Configuration routing', fontsize=10.0, fontweight='bold', c
 rt = box(2.90, 2.68, 4.10, 0.70, 'N, pc2_sil; k from annotation\n(no milestone labels or direction)', '#eef3fb', fs=7.5)
 r1 = box(0.25, 1.46, 2.20, 0.78, 'N < 80\npa4r8s10', '#e2efda', fs=8.5)
 r2 = box(2.70, 1.46, 2.20, 0.78, 'pc2_sil > 0.51\ng27s10', '#d9e2f3', fs=8.5)
-r3 = box(5.15, 1.46, 2.20, 0.78, 'low side, N > 1500\nnh0all', '#fff1de', fs=8.5)
+r3 = box(5.15, 1.46, 2.20, 0.78, 'low score, N > 1500\nnh0all', '#fff1de', fs=8.5)
 r4 = box(7.60, 1.46, 2.20, 0.78, 'otherwise\npa1e4all', '#f2f2f2', fs=8.5)
 
 ax.text(0.15, 1.02, 'c', fontsize=11, fontweight='bold', color=DARK)
@@ -114,10 +114,10 @@ arrow(6.90, loss['t'], 6.90, a3['b'], color=ORANGE)
 # direction field feeds the loss box (diagonal, tip exactly on the loss-box border)
 arrow(dfld['r'], dfld['cy'], 3.25, loss['b'], color=ORANGE)
 ax.text(dfld['r'] + 0.11, dfld['cy'] - 0.06, 'training only', ha='left', va='top', fontsize=7.8, color=ORANGE)
-# evaluation-only information routed outside the panels: labels -> ARI box
+# label-derived information routed outside the panels: labels -> ARI box
 poly([(mlab['r'], mlab['cy']), (10.12, mlab['cy']), (10.12, c4['cy'])])
 arrow(10.12, c4['cy'], c4['r'], c4['cy'])
-ax.text(6.15, mlab['cy'] + 0.08, 'labels: evaluation only; k: routing + readout',
+ax.text(6.15, mlab['cy'] + 0.08, 'labels: evaluation + gold/gold-style fields; k: routing + readout',
         ha='center', va='bottom', fontsize=7.2, color=GREY)
 
 # ---- panel b connectors -----------------------------------------------
@@ -156,14 +156,14 @@ ax.scatter(route['routed_cons_km_disc'], route['loocv_cons_disc'], s=16, color=B
 lims=[0.04,1.0]; ax.plot(lims,lims,color=GREY,ls='--',lw=.8)
 ax.set_xlabel('in-sample routed cons_disc'); ax.set_ylabel('LOOCV cons_disc')
 ax.set_xlim(lims); ax.set_ylim(lims); clean_ticks(ax); panel_label(ax,'b')
-ax.text(.07,.88,'23/27 wins\n$p=1.10×10^{-5}$', transform=ax.transAxes, fontsize=8.3)
+ax.text(.07,.88,'vs PCA32 km\n23/27 wins\n$p=1.10×10^{-5}$', transform=ax.transAxes, fontsize=7.8)
 ax = axs[2]
 s = route['delta_pca_cons_disc'].sort_values()
 y = np.arange(len(s)); cols = [RED if v<0 else BLUE for v in s]
 ax.hlines(y,0,s,color=cols,alpha=.7,lw=1); ax.scatter(s,y,s=9,color=cols,edgecolor='none')
 ax.axvline(0,color=DARK,lw=.8)
 import textwrap as _tw
-_ylab=[_tw.fill(s.index[0].split('_')[0].replace('-',' '),16), _tw.fill(s.index[-1].split('_')[0].replace('-',' '),16)]
+_ylab=[_tw.fill(s.index[0].split('_')[0],16), _tw.fill(s.index[-1].split('_')[0],16)]
 ax.set_yticks([0, len(s)-1]); ax.set_yticklabels(_ylab, fontsize=7.2)
 ax.set_xlabel('cons_disc gain vs PCA32 km'); ax.set_title('25/27 positive', loc='left')
 clean_ticks(ax); panel_label(ax,'c')
@@ -214,18 +214,19 @@ if '--fig3only' in _sys.argv:
 # ---------------------------------------------------------------- Fig. 4
 fig, ax = plt.subplots(figsize=(6.2,3.0))
 metrics=['1−HIM','pseudotime\ncorrelation','milestone $F_1$','branch $F_1$']
-topo=[.771,.456,.503,.497]; sling=[.599,.329,.459,.596]; pca=[.782,.359,.464,.523]
+# exact mean correlation is 0.4945; add 1e-9 so three-decimal half-up display is 0.495
+topo=[.8495,.494500001,.5695,.7224]; sling=[.5990,.3289,.4593,.5957]; pca=[.7818,.3589,.4641,.5234]
 x=np.arange(4); w=.25
 ax.bar(x-w,topo,w,label='topoMSCL',color=BLUE)
 ax.bar(x,sling,w,label='Slingshot',color=ORANGE)
 ax.bar(x+w,pca,w,label='PCA32',color=LIGHT_GREY)
 ax.set_xticks(x); ax.set_xticklabels(metrics); ax.set_ylabel('mean score'); ax.set_ylim(0,1.0)
-ax.legend(frameon=False,ncol=3,loc='upper center',bbox_to_anchor=(.5,1.12))
+ax.legend(frameon=False,ncol=3,loc='upper center',bbox_to_anchor=(.5,1.14),labels=['topoMSCL (oracle flow-tree)','Slingshot','PCA32 (MST)'])
 for i,v in enumerate(topo): ax.text(i-w,v+.025,f'{v:.3f}',ha='center',fontsize=7)
 for i,v in enumerate(sling): ax.text(i,v+.025,f'{v:.3f}',ha='center',fontsize=7)
 for i,v in enumerate(pca): ax.text(i+w,v+.025,f'{v:.3f}',ha='center',fontsize=7)
 clean_ticks(ax)
-ax.text(.98,.96,'1−HIM: $p=9.5\\times10^{-6}$; correlation: $p=0.0086$\nmilestone $F_1$: $p=0.645$; branch $F_1$: $p=0.065$ (topoMSCL lower)',transform=ax.transAxes,fontsize=8.2,va='top',ha='right')
+ax.text(.98,.96,'topoMSCL vs Slingshot: 1−HIM $p=9.8\\times10^{-6}$; correlation $p=5.4\\times10^{-5}$\nmilestone $F_1$: $p=0.016$; branch $F_1$: $p=0.073$',transform=ax.transAxes,fontsize=7.4,va='top',ha='right')
 fig.tight_layout(); save(fig,'topomscl_fig4_trajectory_comparison')
 
 # ---------------------------------------------------------------- Fig. 5
@@ -269,7 +270,7 @@ fig.tight_layout(w_pad=1.8); save(fig,'topomscl_fig5_external_validation')
 gpa_sum=pd.read_csv(OUT/'gpa_readout_summary.csv')
 fig,axs=plt.subplots(1,3,figsize=(7.0,2.55))
 ax=axs[0]
-labels=['protocol','pa1e4\nrouted','g27\nrouted','nh0\nall','g27\nall']
+labels=['protocol','pa1e4all\nrouted','g27s10\nrouted','nh0all','g27s10']
 base=[.4784,.5094,.3917,.4355,.4150]; new=[.5369,.5958,.3823,.5115,.4260]
 x=np.arange(5); w=.34
 ax.bar(x-w/2,base,w,label='seed-wise',color=LIGHT_GREY); ax.bar(x+w/2,new,w,label='GPA mean',color=BLUE)
@@ -409,10 +410,10 @@ if _sd.exists() and _sc.exists():
     cols = [BLUE] * 3 + [ORANGE] * 3
     ax.bar(range(6), vals, color=cols, width=.66)
     ax.axhline(14, color=RED, ls='--', lw=.9)
-    ax.text(5.45, 15.3, 'gate 14/20', color=RED, fontsize=6.8, ha='right')
+    ax.text(5.45, 15.3, 'gate 14/20', color=RED, fontsize=7.0, ha='right')
     for i, v in enumerate(vals):
-        ax.text(i, v + .35, str(v), ha='center', fontsize=7)
-    ax.set_xticks(range(6)); ax.set_xticklabels(['km', 'spec', 'disc'] * 2, fontsize=7.0, rotation=45, ha='right')
+        ax.text(i, v + .35, str(v), ha='center', fontsize=7.2)
+    ax.set_xticks(range(6)); ax.set_xticklabels(['km', 'spec', 'disc'] * 2, fontsize=7.2, rotation=45, ha='right')
     ax.set_ylim(0, 20); ax.set_ylabel('exact selections / 20')
     clean_ticks(ax); panel_label(ax, 'b')
     ax = axs[2]
@@ -422,9 +423,9 @@ if _sd.exists() and _sc.exists():
     x = np.arange(4); w = .34
     ax.bar(x - w/2, v1, w, color=BLUE, label='continuous')
     ax.bar(x + w/2, v2, w, color='#f6c99c', label='discrete')
-    ax.set_xticks(x); ax.set_xticklabels(names, rotation=25, ha='right', fontsize=7.2)
+    ax.set_xticks(x); ax.set_xticklabels(names, rotation=25, ha='right', fontsize=7.4)
     ax.set_ylim(0, .68); ax.set_ylabel('mean km ARI')
-    ax.legend(frameon=False, fontsize=6.6, loc='upper left', handlelength=.8, borderaxespad=.1, labelspacing=.2)
+    ax.legend(frameon=False, fontsize=7.0, loc='upper left', handlelength=.8, borderaxespad=.1, labelspacing=.2)
     clean_ticks(ax); panel_label(ax, 'c')
     ax = axs[3]
     ccol = [BLUE if r == 'g27s10' else ORANGE for r in dpt['route']]
@@ -433,8 +434,11 @@ if _sd.exists() and _sc.exists():
     ax.set_xlim(0, 1.02); ax.set_ylim(0, 1.02)
     ax.set_xlabel('PCA32 km ARI'); ax.set_ylabel('routed km ARI')
     _nwin = int((dpt['routed_km'] > dpt['pca_km']).sum())
-    ax.text(.97, .05, f'{_nwin}/20 above diagonal', transform=ax.transAxes, fontsize=7, ha='right', va='bottom', bbox=dict(facecolor='white', edgecolor='none', alpha=.85, pad=1.2))
-    ax.text(.03, .96, 'blue: g27s10 route\norange: pa1e4all route', transform=ax.transAxes, fontsize=6.4, va='top', bbox=dict(facecolor='white', edgecolor='none', alpha=.85, pad=1.2))
+    ax.text(.97, .05, f'{_nwin}/20 above diagonal', transform=ax.transAxes, fontsize=7.2, ha='right', va='bottom', bbox=dict(facecolor='white', edgecolor='none', alpha=.85, pad=1.2))
+    ax.scatter([], [], s=14, color=BLUE, label='g27s10 route')
+    ax.scatter([], [], s=14, color=ORANGE, label='pa1e4all route')
+    ax.legend(frameon=False, fontsize=7.0, loc='upper left', handletextpad=.3,
+              borderaxespad=.15, labelspacing=.2)
     clean_ticks(ax); panel_label(ax, 'd')
     fig.tight_layout(w_pad=1.6); save(fig, 'topomscl_supp_fig9_silver')
 
@@ -456,14 +460,14 @@ if _sd30.exists() and _sc30.exists():
     ax.bar(range(6), vals, color=[BLUE] * 3 + [ORANGE] * 3, width=.66)
     ax.bar(0, 0, color=BLUE, label='continuous')
     ax.bar(0, 0, color=ORANGE, label='gold-style')
-    ax.legend(frameon=False, fontsize=6.3, loc='upper left', handlelength=.9,
+    ax.legend(frameon=False, fontsize=7.0, loc='upper left', handlelength=.9,
               borderaxespad=.1, labelspacing=.2)
     ax.axhline(21, color=RED, ls='--', lw=.9)
-    ax.text(5.45, 21.6, 'gate 21/30', color=RED, fontsize=6.8, ha='right')
+    ax.text(5.45, 21.6, 'gate 21/30', color=RED, fontsize=7.0, ha='right')
     for i, v in enumerate(vals):
-        ax.text(i, v + .45, str(v), ha='center', fontsize=7)
+        ax.text(i, v + .45, str(v), ha='center', fontsize=7.2)
     ax.set_xticks(range(6))
-    ax.set_xticklabels(['km', 'spec', 'disc'] * 2, fontsize=7.0, rotation=45, ha='right')
+    ax.set_xticklabels(['km', 'spec', 'disc'] * 2, fontsize=7.2, rotation=45, ha='right')
     ax.set_ylim(0, 26)
     ax.set_ylabel('exact selections / 30')
     clean_ticks(ax); panel_label(ax, 'a')
@@ -483,13 +487,13 @@ if _sd30.exists() and _sc30.exists():
     ax.bar(x - w / 2, gv, w, color=DARK, label='27 gold (n=19 low)')
     ax.bar(x + w / 2, sv, w, color='#f6c99c', label='30 silver (n=21 low)')
     for i, (a, b) in enumerate(zip(gv, sv)):
-        ax.text(i - w / 2, a + 1.2, f'{a:.0f}', ha='center', fontsize=6.8)
-        ax.text(i + w / 2, b + 1.2, f'{b:.0f}', ha='center', fontsize=6.8)
+        ax.text(i - w / 2, a + 1.2, f'{a:.0f}', ha='center', fontsize=7.0)
+        ax.text(i + w / 2, b + 1.2, f'{b:.0f}', ha='center', fontsize=7.0)
     ax.set_xticks(x)
     ax.set_xticklabels(CFG30, fontsize=7.4)
     ax.set_ylim(0, 72)
     ax.set_ylabel('low-score datasets where\nconfiguration is oracle-best (%)')
-    ax.legend(frameon=False, fontsize=6.3, loc='upper right', handlelength=.9,
+    ax.legend(frameon=False, fontsize=7.0, loc='upper right', handlelength=.9,
               borderaxespad=.1, labelspacing=.2)
     clean_ticks(ax); panel_label(ax, 'b')
 
@@ -502,11 +506,11 @@ if _sd30.exists() and _sc30.exists():
     ax.plot([0, 1], [0, 1], color=GREY, ls='--', lw=.8)
     ax.set_xlim(0, 1.02); ax.set_ylim(0, 1.02)
     ax.set_xlabel('oracle km ARI'); ax.set_ylabel('routed km ARI')
-    ax.text(.03, .96, 'gold-style field', transform=ax.transAxes, fontsize=6.8, va='top')
+    ax.text(.03, .96, 'gold-style field', transform=ax.transAxes, fontsize=7.0, va='top')
     _nwin = int((disc30['routed_km'] >= disc30['oracle_km'] - 0.005).sum())
-    ax.text(.03, .88, f'{_nwin}/30 within 0.005', transform=ax.transAxes, fontsize=6.8, va='top')
-    ax.legend(frameon=False, fontsize=6.0, loc='lower right', handlelength=.7,
-              borderaxespad=.15, labelspacing=.15, title='route', title_fontsize=6.0)
+    ax.text(.03, .88, f'{_nwin}/30 within 0.005', transform=ax.transAxes, fontsize=7.0, va='top')
+    ax.legend(frameon=False, fontsize=7.0, loc='lower right', handlelength=.7,
+              borderaxespad=.15, labelspacing=.15, title='route', title_fontsize=7.0)
     clean_ticks(ax); panel_label(ax, 'c')
 
     fig.tight_layout(w_pad=1.5)
